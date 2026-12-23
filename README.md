@@ -1,2 +1,46 @@
 # Swift-KV-SQLite
-SQLite storage for Swift-KV maps with exact keys and Swift-JSON values
+
+Stores [Swift-KV](https://github.com/ThorFuchs/Swift-KV) maps with
+[Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) values in a SQLite database that the
+application owns. Map changes and the application's own rows commit or roll back together.
+
+**Experimental.** Neither the API nor the stored format is stable, and there is no release.
+
+```swift
+let database = try await SQLiteDatabase.open(
+    SQLiteConfiguration(path: path), migrations: [KVSQLiteSchema.migration(version: 1)])
+let settings = try KVSQLiteMap(identity: KVKey("settings"))
+let theme = try KVKey("theme")
+
+try await database.kvWrite { tx in
+    try settings.put(.string("dark"), for: theme, in: tx)
+}
+let value = try await database.kvRead { tx in try settings.lookup(theme, in: tx) }
+```
+
+## Use
+
+Depend on an exact revision of this repository:
+
+```
+.package(url: "https://github.com/ThorFuchs/Swift-KV-SQLite.git", revision: "<commit>")
+```
+
+The package pins Swift-JSON 1.13.0, Swift-SQLite 1.7.0 and the same Swift-KV revision as
+[Swift-KV-JSON](https://github.com/ThorFuchs/Swift-KV-JSON), so one application can use both
+adapters. It needs Swift 6.4 and declares macOS 15 and iOS 18.
+
+## Check
+
+```sh
+swift test
+swift run --package-path Examples/KVSQLiteConsumerWitness
+python3 -B Tools/qualify.py --lane linux --output-dir .qualification/linux
+```
+
+- [Storage profile](Specification/KV-K2-SQLite.md)
+- [DocC](Sources/KVSQLite/KVSQLite.docc/KVSQLite.md)
+- [Example application](Examples/KVSQLiteConsumerWitness/Sources/KVSQLiteConsumerWitness/main.swift)
+
+The adapter was developed in Swift-KV ([pull request 6](https://github.com/ThorFuchs/Swift-KV/pull/6))
+and is maintained here.

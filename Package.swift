@@ -10,11 +10,9 @@ let package = Package(
     platforms: [.macOS(.v15), .iOS(.v18)],
     products: [.library(name: "KVSQLite", targets: ["KVSQLite"])],
     dependencies: [
-        // The same revision as Swift-KV-JSON, so that one graph can hold both.
-        .package(url: "https://github.com/ThorFuchs/Swift-KV.git",
-                 revision: "468458449d6f92bfd7fec24d10967b7883878571"),
-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.13.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-SQLite.git", exact: "1.7.0")
+        .package(url: "https://github.com/ThorFuchs/Swift-KV.git", from: "0.1.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-SQLite.git", from: "1.8.0")
     ],
     targets: [
         .target(name: "KVSQLite", dependencies: [

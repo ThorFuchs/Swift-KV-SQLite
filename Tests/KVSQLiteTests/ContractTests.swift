@@ -106,12 +106,13 @@ import Testing
         }
     }
 
-    /// Swift-JSON 1.x writes a number built in code in its normalized form, so 1000
-    /// becomes `1e3` and SQLite's JSON functions read REAL. The stored value is equal.
+    /// SQLite's JSON functions read `1000` as INTEGER and `1e3` as REAL. A number built in
+    /// code is stored as `1000`. A parsed number keeps its spelling, also `1e3`, which is how
+    /// Swift-JSON 1 wrote it. The values are equal.
     @Test func numberSpellingDecidesTheSQLiteType() async throws {
         try await Fixture.run { _, database in
             let map = try KVSQLiteMap(identity: KVKey("m"))
-            let parsed = try parse("[1000, 9007199254740993]")
+            let parsed = try parse("[1e3, 9007199254740993]")
             let built = JSON.array([.number(1000), .number(9_007_199_254_740_993)])
             #expect(parsed == built)
             try await database.kvWrite { tx throws in
@@ -120,8 +121,8 @@ import Testing
                 #expect(try map.lookup(KVKey("built"), in: tx) == map.lookup(KVKey("parsed"), in: tx))
             }
             let rows = try await database.rows("SELECT payload ->> 0, payload ->> 1 FROM swift_kv_entries ORDER BY key")
-            #expect(rows == [[.real(1000), .integer(9_007_199_254_740_993)],
-                             [.integer(1000), .integer(9_007_199_254_740_993)]])
+            #expect(rows == [[.integer(1000), .integer(9_007_199_254_740_993)],
+                             [.real(1000), .integer(9_007_199_254_740_993)]])
         }
     }
 

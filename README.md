@@ -26,9 +26,9 @@ Depend on an exact revision of this repository:
 .package(url: "https://github.com/ThorFuchs/Swift-KV-SQLite.git", revision: "<commit>")
 ```
 
-The package pins Swift-JSON 1.13.0, Swift-SQLite 1.7.0 and the same Swift-KV revision as
-[Swift-KV-JSON](https://github.com/ThorFuchs/Swift-KV-JSON), so one application can use both
-adapters. It needs Swift 6.4 and declares macOS 15 and iOS 18.
+The package accepts Swift-KV from 0.1.0, Swift-JSON from 2.0.0 and Swift-SQLite from 1.8.0,
+each up to the next major version. [Swift-KV-JSON](https://github.com/ThorFuchs/Swift-KV-JSON)
+accepts the same versions, so one application can use both adapters. It needs Swift 6.4 and declares macOS 15 and iOS 18.
 
 ## Check
 

@@ -15,10 +15,17 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CONSUMER = ROOT / "Examples/KVSQLiteConsumerWitness"
 TESTS = 18
-PINS = {"swift-kv": (None, "468458449d6f92bfd7fec24d10967b7883878571"),
-        "swift-json": ("1.13.0", "7ee839c95df0f92c93d22e9e26e04f82fd29e83f"),
-        "swift-sqlite": ("1.7.0", "290b00d50041cbb4c7679a2eac36f07dce13e185")}
-CONSUMER_PINS = PINS | {"swift-kv-json": (None, "1f7e8c641e86fcdefbbd0ca80fa0763d1e3e0fa3")}
+
+
+def locked(package):
+    """The versions and revisions in a package's lock file."""
+    entries = json.loads((package / "Package.resolved").read_text())["pins"]
+    return {e["identity"]: (e["state"].get("version"), e["state"]["revision"]) for e in entries}
+
+
+# The committed lock files name the versions under test.
+PINS = locked(ROOT)
+CONSUMER_PINS = locked(CONSUMER)
 FLAGS = ["-Xswiftc", "-strict-concurrency=complete", "-Xswiftc", "-strict-memory-safety",
          "-Xswiftc", "-Werror", "-Xswiftc", "StrictMemorySafety"]
 
@@ -71,9 +78,12 @@ def main():
 
     def lockfiles():
         for path, pins in ((ROOT, PINS), (CONSUMER, CONSUMER_PINS)):
-            entries = json.loads((path / "Package.resolved").read_text())["pins"]
-            actual = {e["identity"]: (e["state"].get("version"), e["state"]["revision"]) for e in entries}
-            require(actual == pins, f"unexpected lock file: {path}")
+            require(locked(path) == pins, f"the build changed the lock file: {path}")
+        require(set(PINS) == {"swift-kv", "swift-json", "swift-sqlite"} and
+                all(version for version, _ in PINS.values()), "a dependency isn't a released version")
+        require(set(CONSUMER_PINS) == set(PINS) | {"swift-kv-json"} and
+                all(CONSUMER_PINS[name] == pin for name, pin in PINS.items()),
+                "the example uses other versions than the package")
 
     def checkouts(label, parent, pins=PINS):
         actual = {p.name.lower(): p for p in parent.iterdir() if p.is_dir()}

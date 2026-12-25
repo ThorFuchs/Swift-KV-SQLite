@@ -2,8 +2,8 @@
 
 Project Editor's Draft, 2026-12-23. Experimental: neither the API nor the stored
 format is a stable commitment. Extends [KV-K0](https://github.com/ThorFuchs/Swift-KV/blob/main/Specification/KV-K0.md) without changing key identity
-or mutation semantics. Values are Swift-JSON 1.13.0 values. The database is Swift-SQLite
-1.7.0.
+or mutation semantics. Values are Swift-JSON 2 values. The database is Swift-SQLite
+1.8 or later.
 
 ## S01 — Ownership
 
@@ -39,9 +39,10 @@ scalar order. JSON null is the text `null`. SQL NULL is refused by the table. A 
 is `missing`.
 
 Numbers are exact. A parsed number keeps its spelling. A number built in code is written
-in Swift-JSON's normalized form, for example `1e3` for 1000. Both are the same JSON value,
-but SQLite's JSON functions read `1e3` as REAL and `1000` as INTEGER. Payload bytes are
-therefore not a canonical form, and equality is decided on decoded values.
+in Swift-JSON's normalized form, for example `1000`. Swift-JSON 1 wrote `1e3` instead, and
+rows written with it keep that text. `1e3` and `1000` are the same JSON value, but SQLite's
+JSON functions read `1e3` as REAL and `1000` as INTEGER. Payload bytes are therefore not a
+canonical form, and equality is decided on decoded values.
 
 `codec` is 1 for this profile. A row with another number fails with `unsupportedCodec`.
 

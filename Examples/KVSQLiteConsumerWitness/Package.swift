@@ -9,7 +9,7 @@ let package = Package(
         .package(path: "../.."),
         .package(url: "https://github.com/ThorFuchs/Swift-KV.git", from: "0.1.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-KV-JSON.git",
-                 revision: "1f7e8c641e86fcdefbbd0ca80fa0763d1e3e0fa3"),
+                 revision: "4d95660f2238098f98fb1300de6f9f0e0ff54592"),
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-SQLite.git", from: "1.8.0")
     ],

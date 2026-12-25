@@ -1,13 +1,13 @@
 {
-  "originHash" : "31cee56e497b132938ad71941d08a470623cb39c63496762db66f94598d13417",
+  "originHash" : "40df65040801e300e12488045892711c658807125e650358987360d9e769c477",
   "pins" : [
     {
       "identity" : "swift-json",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-JSON.git",
       "state" : {
-        "revision" : "7ee839c95df0f92c93d22e9e26e04f82fd29e83f",
-        "version" : "1.13.0"
+        "revision" : "c88c9d070bd10121c0c618d2d7bd8df2c8dc8b77",
+        "version" : "2.0.2"
       }
     },
     {
@@ -15,7 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-KV.git",
       "state" : {
-        "revision" : "468458449d6f92bfd7fec24d10967b7883878571"
+        "revision" : "4acc63218067b32d8396288b04c30cbfcdd8f15a",
+        "version" : "0.1.0"
       }
     },
     {
@@ -23,7 +24,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-KV-JSON.git",
       "state" : {
-        "revision" : "1f7e8c641e86fcdefbbd0ca80fa0763d1e3e0fa3"
+        "revision" : "4d95660f2238098f98fb1300de6f9f0e0ff54592"
       }
     },
     {
@@ -31,8 +32,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-SQLite.git",
       "state" : {
-        "revision" : "290b00d50041cbb4c7679a2eac36f07dce13e185",
-        "version" : "1.7.0"
+        "revision" : "bf4401e491a0c50d6109c6033e9eb8519f54b07a",
+        "version" : "1.8.0"
       }
     }
   ],

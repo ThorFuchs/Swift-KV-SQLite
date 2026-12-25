@@ -8,6 +8,7 @@ Read Specification/KV-K2-SQLite.md first. Update it together with code and tests
   migrates nothing on its own.
 - Never repair or overwrite unreadable rows silently. Errors carry no key or payload.
 - Any change to the stored schema or payload needs a new version and a migration.
-- Keep exact dependency pins. The Swift-KV revision must match Swift-KV-JSON's.
+- Dependencies are version ranges up to the next major version. `Package.resolved` names the
+  tested versions. One graph must be able to hold this package and Swift-KV-JSON.
 - Run Tools/qualify.py with Swift 6.4.2. Don't infer Apple results from Linux.
 - No merge, tag or release without the owner.

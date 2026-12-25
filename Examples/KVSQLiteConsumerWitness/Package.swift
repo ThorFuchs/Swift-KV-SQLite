@@ -7,12 +7,11 @@ let package = Package(
     platforms: [.macOS(.v15), .iOS(.v18)],
     dependencies: [
         .package(path: "../.."),
-        .package(url: "https://github.com/ThorFuchs/Swift-KV.git",
-                 revision: "468458449d6f92bfd7fec24d10967b7883878571"),
+        .package(url: "https://github.com/ThorFuchs/Swift-KV.git", from: "0.1.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-KV-JSON.git",
                  revision: "1f7e8c641e86fcdefbbd0ca80fa0763d1e3e0fa3"),
-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.13.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-SQLite.git", exact: "1.7.0")
+        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-SQLite.git", from: "1.8.0")
     ],
     targets: [.executableTarget(name: "KVSQLiteConsumerWitness", dependencies: [
         .product(name: "KVSQLite", package: "Swift-KV-SQLite"),

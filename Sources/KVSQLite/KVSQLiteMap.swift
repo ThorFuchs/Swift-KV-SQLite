@@ -240,8 +240,8 @@ public struct KVSQLiteMap: Sendable {
         return try Self.json(.reading) { try JSONParser(options: .init(limits: jsonLimits)).parse(payload) }
     }
 
-    /// Keeps the spelling of parsed numbers. The normalized style would write 1000 as
-    /// `1e3`, which SQLite's JSON functions read as REAL.
+    /// Keeps the spelling of parsed numbers. SQLite's JSON functions read `1e3` as REAL and
+    /// `1000` as INTEGER, so another spelling could change the type.
     private func encode(_ value: JSON) throws(KVSQLiteError) -> [UInt8] {
         let payload = try Self.json(.writing) {
             Array(try JSONWriter(options: .init(limits: jsonLimits, indentation: nil, keyOrder: .scalar,

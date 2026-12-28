@@ -4,7 +4,7 @@ Stores [Swift-KV](https://github.com/ThorFuchs/Swift-KV) maps with
 [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) values in a SQLite database that the
 application owns. Map changes and the application's own rows commit or roll back together.
 
-**Experimental.** Neither the API nor the stored format is stable, and there is no release.
+**Experimental.** Neither the API nor the stored format is stable. Until 1.0, a new minor version can change both.
 
 ```swift
 let database = try await SQLiteDatabase.open(
@@ -20,13 +20,13 @@ let value = try await database.kvRead { tx in try settings.lookup(theme, in: tx)
 
 ## Use
 
-Depend on an exact revision of this repository:
+Add the package to your dependencies:
 
 ```
-.package(url: "https://github.com/ThorFuchs/Swift-KV-SQLite.git", revision: "<commit>")
+.package(url: "https://github.com/ThorFuchs/Swift-KV-SQLite.git", .upToNextMinor(from: "0.1.0"))
 ```
 
-The package accepts Swift-KV from 0.1.0, Swift-JSON from 2.0.0 and Swift-SQLite from 1.8.0,
+The package accepts Swift-KV from 0.1.0, Swift-JSON from 2.0.0 and Swift-SQLite from 1.9.1,
 each up to the next major version. [Swift-KV-JSON](https://github.com/ThorFuchs/Swift-KV-JSON)
 accepts the same versions, so one application can use both adapters. It needs Swift 6.4 and declares macOS 15 and iOS 18.
 

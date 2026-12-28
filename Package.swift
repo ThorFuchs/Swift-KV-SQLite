@@ -12,7 +12,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/ThorFuchs/Swift-KV.git", from: "0.1.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-SQLite.git", from: "1.8.0")
+        .package(url: "https://github.com/ThorFuchs/Swift-SQLite.git", from: "1.9.1")
     ],
     targets: [
         .target(name: "KVSQLite", dependencies: [

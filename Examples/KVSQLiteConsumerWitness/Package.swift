@@ -11,7 +11,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-KV-JSON.git",
                  revision: "4d95660f2238098f98fb1300de6f9f0e0ff54592"),
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-SQLite.git", from: "1.8.0")
+        .package(url: "https://github.com/ThorFuchs/Swift-SQLite.git", from: "1.9.1")
     ],
     targets: [.executableTarget(name: "KVSQLiteConsumerWitness", dependencies: [
         .product(name: "KVSQLite", package: "Swift-KV-SQLite"),
